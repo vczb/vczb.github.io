@@ -1,0 +1,5 @@
+name: "chatgpt_web"
+title: "ChatGPT Web"
+description: "Uses the user's ChatGPT account at chatgpt.com through the browser for a second opinion, writing, analysis, research or code help when the user asks or when ChatGPT fits the task."
+category: "Work and knowledge"
+include_in_prompt: true

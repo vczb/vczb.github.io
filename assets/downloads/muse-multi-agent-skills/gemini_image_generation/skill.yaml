@@ -1,0 +1,5 @@
+name: "gemini_image_generation"
+title: "Gemini Image Generation"
+description: "Generates images with Google Gemini Nano Banana in the browser and retrieves the file through the share link route, for marketing visuals and other image work when Gemini fits."
+category: "Work and knowledge"
+include_in_prompt: true

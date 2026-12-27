@@ -1,0 +1,5 @@
+name: "claude_web"
+title: "Claude Web"
+description: "Uses the user's Claude account at claude.ai through the browser for a second opinion, writing, analysis or code help when the user asks or when Claude fits the task."
+category: "Work and knowledge"
+include_in_prompt: true
