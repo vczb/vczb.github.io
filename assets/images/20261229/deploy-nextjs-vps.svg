@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Deploy em uma VPS com containers</title>
+  <desc id="desc">Ilustração de containers rodando em uma nuvem, com banco de dados, cadeado de TLS e uma janela do navegador.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1633"/>
+      <stop offset="1" stop-color="#142c63"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a3d"/>
+      <stop offset="1" stop-color="#f26d1d"/>
+    </linearGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="3" fill="#7aa2ff" opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="70" y="90" width="340" height="230" fill="url(#dots)"/>
+  <rect x="1190" y="620" width="340" height="220" fill="url(#dots)"/>
+
+  <!-- faint terminal windows -->
+  <g opacity="0.55">
+    <rect x="40" y="540" width="360" height="260" rx="18" fill="#ffffff" opacity="0.05" stroke="#7aa2ff" stroke-opacity="0.35"/>
+    <circle cx="78" cy="578" r="8" fill="#7aa2ff" opacity="0.6"/>
+    <circle cx="108" cy="578" r="8" fill="#7aa2ff" opacity="0.4"/>
+    <rect x="78" y="625" width="220" height="16" rx="8" fill="#7aa2ff" opacity="0.35"/>
+    <rect x="78" y="665" width="300" height="16" rx="8" fill="#7aa2ff" opacity="0.22"/>
+    <rect x="78" y="705" width="150" height="16" rx="8" fill="#ff8a2a" opacity="0.55"/>
+    <rect x="1240" y="80" width="320" height="230" rx="18" fill="#ffffff" opacity="0.05" stroke="#7aa2ff" stroke-opacity="0.35"/>
+    <circle cx="1278" cy="116" r="8" fill="#7aa2ff" opacity="0.6"/>
+    <circle cx="1308" cy="116" r="8" fill="#7aa2ff" opacity="0.4"/>
+    <rect x="1278" y="160" width="200" height="16" rx="8" fill="#7aa2ff" opacity="0.35"/>
+    <rect x="1278" y="200" width="260" height="16" rx="8" fill="#7aa2ff" opacity="0.22"/>
+    <rect x="1278" y="240" width="130" height="16" rx="8" fill="#ff8a2a" opacity="0.55"/>
+  </g>
+
+  <!-- cloud silhouette -->
+  <g fill="#e8f1ff" opacity="0.16">
+    <circle cx="640" cy="530" r="135"/>
+    <circle cx="800" cy="440" r="170"/>
+    <circle cx="960" cy="530" r="135"/>
+    <rect x="640" y="500" width="320" height="165"/>
+  </g>
+
+  <!-- glowing connections -->
+  <path d="M455 455 C560 390, 610 540, 690 485" fill="none" stroke="#ff8a2a" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M920 510 C1020 440, 1075 550, 1150 480" fill="none" stroke="#ff8a2a" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="560" cy="445" r="8" fill="#ffb066"/>
+  <circle cx="1030" cy="495" r="8" fill="#ffb066"/>
+
+  <!-- stacked containers -->
+  <g stroke="#0a1633" stroke-opacity="0.25">
+    <rect x="650" y="250" width="300" height="108" fill="url(#orange)"/>
+    <rect x="650" y="358" width="300" height="108" fill="#dbeafe"/>
+    <rect x="650" y="466" width="300" height="108" fill="#33507f"/>
+  </g>
+  <g stroke="#0a1633" stroke-opacity="0.16" stroke-width="7">
+    <path d="M690 252v104M730 252v104M770 252v104M830 252v104M870 252v104M910 252v104"/>
+    <path d="M690 360v104M730 360v104M770 360v104M830 360v104M870 360v104M910 360v104"/>
+    <path d="M690 468v104M730 468v104M770 468v104M830 468v104M870 468v104M910 468v104"/>
+  </g>
+  <rect x="650" y="250" width="300" height="10" fill="#ffffff" opacity="0.35"/>
+
+  <!-- container icons: web, code, database -->
+  <g fill="none" stroke="#ffffff" stroke-width="5">
+    <circle cx="800" cy="304" r="31"/>
+    <ellipse cx="800" cy="304" rx="15" ry="31"/>
+    <path d="M769 304h62"/>
+  </g>
+  <text x="800" y="430" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="46" font-weight="700" fill="#1e3a5f">&lt;/&gt;</text>
+  <g fill="none" stroke="#dbeafe" stroke-width="5">
+    <path d="M766 498v42a34 13 0 0 0 68 0v-42"/>
+    <path d="M766 519a34 13 0 0 0 68 0"/>
+  </g>
+  <ellipse cx="800" cy="498" rx="34" ry="13" fill="#dbeafe"/>
+
+  <!-- TLS padlock -->
+  <circle cx="360" cy="450" r="98" fill="#12265c" stroke="#ff8a2a" stroke-width="4"/>
+  <path d="M338 448v-24a22 22 0 0 1 44 0v24" fill="none" stroke="#ff8a2a" stroke-width="11"/>
+  <rect x="320" y="445" width="80" height="64" rx="13" fill="url(#orange)"/>
+  <circle cx="360" cy="471" r="9" fill="#12265c"/>
+  <rect x="355" y="471" width="10" height="20" rx="5" fill="#12265c"/>
+
+  <!-- browser window -->
+  <rect x="1150" y="310" width="340" height="255" rx="20" fill="#f4f8ff"/>
+  <path d="M1150 330a20 20 0 0 1 20-20h300a20 20 0 0 1 20 20v28H1150z" fill="#24406e"/>
+  <circle cx="1182" cy="334" r="8" fill="#ff8a2a"/>
+  <circle cx="1212" cy="334" r="8" fill="#dbeafe"/>
+  <circle cx="1242" cy="334" r="8" fill="#7aa2ff"/>
+  <rect x="1185" y="388" width="185" height="24" rx="12" fill="#ff8a2a"/>
+  <rect x="1185" y="435" width="270" height="16" rx="8" fill="#b9cbe8"/>
+  <rect x="1185" y="465" width="228" height="16" rx="8" fill="#cfdef5"/>
+  <rect x="1185" y="500" width="92" height="42" rx="8" fill="#d7e5fb"/>
+  <rect x="1295" y="503" width="160" height="14" rx="7" fill="#b9cbe8"/>
+  <rect x="1295" y="528" width="118" height="14" rx="7" fill="#cfdef5"/>
+
+  <!-- accents -->
+  <g stroke="#ff8a2a" stroke-width="5" stroke-linecap="round">
+    <path d="M520 210v24M508 222h24"/>
+    <path d="M1090 640v24M1078 652h24"/>
+  </g>
+  <circle cx="1060" cy="215" r="9" fill="none" stroke="#ff8a2a" stroke-width="4"/>
+  <circle cx="500" cy="640" r="9" fill="none" stroke="#ff8a2a" stroke-width="4"/>
+</svg>

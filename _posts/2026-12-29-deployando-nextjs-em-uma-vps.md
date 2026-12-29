@@ -5,6 +5,8 @@ date: 2026-12-29 14:10:00 -0300
 categories: deploy
 ---
 
+![Ilustração de containers rodando em uma nuvem, com banco de dados, cadeado de TLS e uma janela do navegador](/assets/images/20261229/deploy-nextjs-vps.svg)
+
 Eu já queria ter feito este post alguns anos atrás quando lancei (ou melhor, tentei lançar) pela primeira vez o projeto aro20 (www.aro20.com). Da primeira vez foi bem mais complicado do que agora, porque naquela época ainda não tinha IA, tive diversos pepinos e não documentei direito. Comecei a escrever a publicação, mas nunca terminei.
 
 Bom, agora relancei o projeto e com a ajuda da IA consegui fazer de forma muito eficiente. Então quero compartilhar com vocês como foi esse processo e quais etapas foram executadas.
