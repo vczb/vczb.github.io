@@ -10,6 +10,8 @@ remote theme, published via GitHub Pages at `https://vczb.github.io`.
 
 ## Posts
 
+- Always push a new post as a pull request; never push posts directly to `main`.
+  The author reviews and merges PRs manually.
 - Posts live in `_posts/` and are named `YYYY-MM-DD-slug.md` (lowercase, words
   separated by `-` or `_`; existing files use both).
 - `./new_post.sh` prompts for a title and creates an empty file at
