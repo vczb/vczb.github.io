@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Pipeline de CI/CD até uma VPS</title>
+  <desc id="desc">Ilustração de um fluxo que vai do GitHub para testes e build, publica uma imagem de container com tag por SHA e faz deploy verificado em uma VPS.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1633"/>
+      <stop offset="1" stop-color="#142c63"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a3d"/>
+      <stop offset="1" stop-color="#f26d1d"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="3" fill="#7aa2ff" opacity="0.28"/>
+    </pattern>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#ff8a2a"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="70" y="90" width="340" height="180" fill="url(#dots)"/>
+  <rect x="1190" y="620" width="340" height="180" fill="url(#dots)"/>
+
+  <!-- decorative terminal windows -->
+  <g opacity="0.5">
+    <rect x="110" y="80" width="360" height="150" rx="18" fill="#ffffff" opacity="0.05" stroke="#7aa2ff" stroke-opacity="0.35"/>
+    <circle cx="148" cy="114" r="8" fill="#7aa2ff" opacity="0.6"/>
+    <circle cx="178" cy="114" r="8" fill="#7aa2ff" opacity="0.4"/>
+    <circle cx="208" cy="114" r="8" fill="#7aa2ff" opacity="0.25"/>
+    <rect x="148" y="154" width="210" height="14" rx="7" fill="#7aa2ff" opacity="0.35"/>
+    <rect x="148" y="186" width="280" height="14" rx="7" fill="#7aa2ff" opacity="0.20"/>
+    <rect x="1130" y="100" width="360" height="150" rx="18" fill="#ffffff" opacity="0.05" stroke="#7aa2ff" stroke-opacity="0.35"/>
+    <circle cx="1168" cy="134" r="8" fill="#7aa2ff" opacity="0.6"/>
+    <circle cx="1198" cy="134" r="8" fill="#7aa2ff" opacity="0.4"/>
+    <circle cx="1228" cy="134" r="8" fill="#7aa2ff" opacity="0.25"/>
+    <rect x="1168" y="174" width="160" height="14" rx="7" fill="#ff8a2a" opacity="0.55"/>
+    <rect x="1168" y="206" width="250" height="14" rx="7" fill="#7aa2ff" opacity="0.24"/>
+  </g>
+
+  <!-- flow arrows -->
+  <g stroke="#ff8a2a" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow)">
+    <path d="M384 470 H430"/>
+    <path d="M744 470 H790"/>
+    <path d="M1104 470 H1150"/>
+  </g>
+
+  <!-- card 1: GitHub -->
+  <rect x="80" y="300" width="300" height="340" rx="24" fill="url(#card)" stroke="#7aa2ff" stroke-opacity="0.35"/>
+  <g fill="none" stroke="#ff8a2a" stroke-width="6" stroke-linecap="round">
+    <path d="M230 362v64c0 26 22 46 52 46"/>
+    <path d="M230 426c-24 0-44-18-44-42"/>
+  </g>
+  <circle cx="230" cy="352" r="16" fill="#ff8a2a"/>
+  <circle cx="230" cy="446" r="12" fill="#ff8a2a"/>
+  <circle cx="176" cy="384" r="12" fill="#7aa2ff"/>
+  <text x="230" y="530" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#ffffff">GitHub</text>
+  <text x="230" y="568" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#c7d7f5">push na main</text>
+
+  <!-- card 2: CI -->
+  <rect x="440" y="300" width="300" height="340" rx="24" fill="url(#card)" stroke="#7aa2ff" stroke-opacity="0.35"/>
+  <circle cx="590" cy="398" r="52" fill="#12265c" stroke="#ff8a2a" stroke-width="6"/>
+  <path d="M566 398l16 16 32-34" fill="none" stroke="#ff8a2a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="590" y="530" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#ffffff">CI</text>
+  <text x="590" y="568" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#c7d7f5">testes + build</text>
+
+  <!-- card 3: GHCR -->
+  <rect x="800" y="300" width="300" height="340" rx="24" fill="url(#card)" stroke="#7aa2ff" stroke-opacity="0.35"/>
+  <g>
+    <rect x="866" y="352" width="76" height="76" rx="14" fill="#33507f" stroke="#dbeafe" stroke-width="4"/>
+    <rect x="952" y="352" width="76" height="76" rx="14" fill="#33507f" stroke="#dbeafe" stroke-width="4"/>
+    <rect x="866" y="438" width="76" height="76" rx="14" fill="#33507f" stroke="#dbeafe" stroke-width="4"/>
+    <rect x="952" y="438" width="76" height="76" rx="14" fill="url(#orange)"/>
+    <path d="M978 476l14 14 28-30" fill="none" stroke="#12265c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="950" y="580" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#ffffff">GHCR</text>
+  <text x="950" y="618" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#c7d7f5">imagem por SHA</text>
+
+  <!-- card 4: VPS -->
+  <rect x="1160" y="300" width="340" height="340" rx="24" fill="url(#card)" stroke="#7aa2ff" stroke-opacity="0.35"/>
+  <g stroke="#dbeafe" stroke-width="4">
+    <rect x="1232" y="346" width="196" height="52" rx="12" fill="#33507f"/>
+    <rect x="1232" y="414" width="196" height="52" rx="12" fill="#33507f"/>
+    <rect x="1232" y="482" width="196" height="52" rx="12" fill="#33507f"/>
+  </g>
+  <circle cx="1264" cy="372" r="7" fill="#ff8a2a"/>
+  <circle cx="1264" cy="440" r="7" fill="#ff8a2a"/>
+  <circle cx="1264" cy="508" r="7" fill="#7aa2ff"/>
+  <path d="M1320 372h76M1320 440h50M1320 508h64" stroke="#dbeafe" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="1412" cy="424" r="34" fill="#12265c" stroke="#ff8a2a" stroke-width="5"/>
+  <path d="M1402 424l8 8 16-18" fill="none" stroke="#ff8a2a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1330" y="580" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#ffffff">VPS</text>
+  <text x="1330" y="618" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#c7d7f5">deploy + health check</text>
+
+  <!-- bottom mini-pipeline badges -->
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#dbeafe">
+    <rect x="100" y="720" width="310" height="64" rx="32" fill="#ffffff" opacity="0.06" stroke="#7aa2ff" stroke-opacity="0.28"/>
+    <text x="255" y="760" text-anchor="middle">build uma vez</text>
+
+    <rect x="440" y="720" width="370" height="64" rx="32" fill="#ffffff" opacity="0.06" stroke="#7aa2ff" stroke-opacity="0.28"/>
+    <text x="625" y="760" text-anchor="middle">teste a mesma imagem</text>
+
+    <rect x="840" y="720" width="310" height="64" rx="32" fill="#ffffff" opacity="0.06" stroke="#7aa2ff" stroke-opacity="0.28"/>
+    <text x="995" y="760" text-anchor="middle">nunca latest</text>
+
+    <rect x="1180" y="720" width="320" height="64" rx="32" fill="#ffffff" opacity="0.06" stroke="#7aa2ff" stroke-opacity="0.28"/>
+    <text x="1340" y="760" text-anchor="middle">rollback testado</text>
+  </g>
+
+  <!-- accents -->
+  <g stroke="#ff8a2a" stroke-width="5" stroke-linecap="round">
+    <path d="M600 230v24M588 242h24"/>
+    <path d="M1060 640v24M1048 652h24"/>
+  </g>
+  <circle cx="1000" cy="220" r="9" fill="none" stroke="#ff8a2a" stroke-width="4"/>
+  <circle cx="560" cy="650" r="9" fill="none" stroke="#ff8a2a" stroke-width="4"/>
+</svg>
