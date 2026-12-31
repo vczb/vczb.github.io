@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Deployando NextJS em uma VPS: CI/CD com GitHub Actions (parte 2)"
+title: "Deployando Next.js em uma VPS: CI/CD com GitHub Actions (parte 2)"
 date: 2026-12-31 18:00:00 -0300
 categories: deploy
 ---
@@ -271,6 +271,15 @@ sudo install -m 755 -o root -g root \
   /usr/local/bin/app-deploy
 ```
 
+Se o diretório `.ssh` ainda não existir, crie-o já com as permissões certas:
+
+```bash
+sudo install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+sudo touch /home/deploy/.ssh/authorized_keys
+sudo chown deploy:deploy /home/deploy/.ssh/authorized_keys
+sudo chmod 600 /home/deploy/.ssh/authorized_keys
+```
+
 Adicione **uma linha** ao arquivo `/home/deploy/.ssh/authorized_keys`, usando a chave pública do CI:
 
 ```text
@@ -294,7 +303,7 @@ deploy <40-caracteres-do-sha>
 rollback <40-caracteres-do-sha>
 ```
 
-Ele segura o mesmo lock de servidor usado em deploys manuais e mantém esse lock durante toda a operação: `git fetch`, conferência do SHA, checkout e execução do script de deploy. Antes de aplicar, ele busca a `origin/main` atual e rejeita o pedido se o SHA solicitado não for o HEAD atual da `main`; depois faz checkout exato desse commit e chama `docker/deploy.sh`.
+Ele segura o mesmo lock de servidor usado em deploys manuais e mantém esse lock durante toda a operação. No `deploy`, isso inclui `git fetch`, conferência do SHA e checkout antes de chamar `docker/deploy.sh`: o wrapper busca a `origin/main` atual, rejeita o pedido se o SHA solicitado não for o HEAD atual da `main` e só então faz checkout exato desse commit. No `rollback`, o SHA é justamente um release anterior, então essa conferência de HEAD não se aplica e o checkout atual é mantido — é dele que vêm as configurações de Compose e Nginx usadas na volta.
 
 Como a cópia instalada é de propriedade do `root`, futuras alterações no repositório não atualizam automaticamente `/usr/local/bin/app-deploy`. Se o wrapper mudar em um commit novo, reinstale com o mesmo comando `sudo install ...`.
 
@@ -357,9 +366,9 @@ Recriar a aplicação e o Nginx causa uma breve interrupção. Esse fluxo não �
 De qualquer máquina, confira a saúde pública e a home:
 
 ```bash
-curl -fsS https://seudominio.com/api/health
+curl -fsSL --max-redirs 5 https://seudominio.com/api/health
 printf '\n'
-curl -fsS -o /dev/null -w '%{http_code}\n' https://seudominio.com/
+curl -fsSL --max-redirs 5 -o /dev/null -w '%{http_code}\n' https://seudominio.com/
 ```
 
 Esperado: o JSON de health contém o indicador de banco saudável e a home retorna `200`.
@@ -534,10 +543,11 @@ Existem duas situações diferentes. Decida qual é a sua antes de rodar comando
 
 ### Caso 1: deploy ruim, mas a VPS está acessível
 
-Entre na VPS com o usuário de deploy, veja o estado atual e faça o rollback para a imagem anterior em cache:
+Entre na VPS com o seu acesso administrativo (a chave do CI não serve aqui, ela só executa o wrapper), mude para o usuário de deploy, veja o estado atual e faça o rollback para a imagem anterior em cache:
 
 ```bash
-ssh deploy@<VPS_HOST>
+ssh <seu-usuario-admin>@<VPS_HOST>
+sudo -iu deploy
 cd /opt/app
 cat backups/deployed-sha
 cat backups/previous-sha 2>/dev/null || true
@@ -550,9 +560,9 @@ Se você souber um SHA bom a partir dos logs do deploy que falhou, passe ele dir
 Depois verifique imediatamente:
 
 ```bash
-curl -fsS https://seudominio.com/api/health
+curl -fsSL --max-redirs 5 https://seudominio.com/api/health
 printf '\n'
-curl -fsS -o /dev/null -w '%{http_code}\n' https://seudominio.com/
+curl -fsSL --max-redirs 5 -o /dev/null -w '%{http_code}\n' https://seudominio.com/
 docker compose logs --tail=100 app nginx
 ```
 
@@ -617,3 +627,5 @@ git push -u origin minha-alteracao
 ```
 
 Depois do deploy, confira o health e a home mais uma vez. Com isso, o deploy deixa de ser uma sequência manual de comandos e passa a ser consequência de um merge na `main`, com verificação pública, backups antes de migrations e rollback testado fazendo parte do processo.
+
+Vlw
