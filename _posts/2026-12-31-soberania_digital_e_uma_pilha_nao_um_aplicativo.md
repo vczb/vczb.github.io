@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Soberania digital é uma pilha, não um aplicativo"
-date: 2026-12-31 19:30:00 -0300
+date: 2027-01-01 10:00:00 -0300
 categories: ia
 ---
 
@@ -71,4 +71,4 @@ Soberania digital não é um produto que se instala nem um selo de pureza. É um
 
 Transparência: este post foi gerado com ajuda de IA a partir das minhas notas, como parte do experimento que contei no [post sobre uso de IA neste blog](https://vczb.github.io/ia/2026/12/16/sobre_uso_de_ia_neste_blog.html).
 
-Vlw
+Obrigado pela presença
